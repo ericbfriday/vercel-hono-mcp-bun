@@ -7,12 +7,14 @@ const app = new Hono()
 // Create MCP handler
 const handler = createMcpHandler(
   (server) => {
-    server.tool(
+    server.registerTool(
       'add',
-      'Add two numbers',
       {
-        a: z.number().describe('First number'),
-        b: z.number().describe('Second number'),
+        description: 'Add two numbers',
+        inputSchema: z.object({
+          a: z.number().describe('First number'),
+          b: z.number().describe('Second number'),
+        }),
       },
       async ({ a, b }) => {
         const result = a + b
@@ -22,12 +24,14 @@ const handler = createMcpHandler(
       }
     )
 
-    server.tool(
+    server.registerTool(
       'subtract',
-      'Subtract two numbers',
       {
-        a: z.number().describe('First number'),
-        b: z.number().describe('Second number'),
+        description: 'Subtract two numbers',
+        inputSchema: z.object({
+          a: z.number().describe('First number'),
+          b: z.number().describe('Second number'),
+        }),
       },
       async ({ a, b }) => {
         const result = a - b
@@ -37,12 +41,14 @@ const handler = createMcpHandler(
       }
     )
 
-    server.tool(
+    server.registerTool(
       'multiply',
-      'Multiply two numbers',
       {
-        a: z.number().describe('First number'),
-        b: z.number().describe('Second number'),
+        description: 'Multiply two numbers',
+        inputSchema: z.object({
+          a: z.number().describe('First number'),
+          b: z.number().describe('Second number'),
+        }),
       },
       async ({ a, b }) => {
         const result = a * b
@@ -52,12 +58,14 @@ const handler = createMcpHandler(
       }
     )
 
-    server.tool(
+    server.registerTool(
       'divide',
-      'Divide two numbers',
       {
-        a: z.number().describe('Dividend'),
-        b: z.number().describe('Divisor (cannot be zero)'),
+        description: 'Divide two numbers',
+        inputSchema: z.object({
+          a: z.number().describe('Dividend'),
+          b: z.number().describe('Divisor (cannot be zero)'),
+        }),
       },
       async ({ a, b }) => {
         if (b === 0) {
@@ -74,10 +82,7 @@ const handler = createMcpHandler(
       }
     )
   },
-  {},
   {
-    basePath: '/',
-    maxDuration: 60,
     verboseLogs: true,
   }
 )

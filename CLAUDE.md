@@ -68,7 +68,7 @@ npx tsc
 
 ## Key Implementation Details
 
-- The MCP handler configuration includes `basePath: '/'`, `maxDuration: 60`, and `verboseLogs: true`
+- The MCP handler configuration sets `verboseLogs: true`; the route is set only by the Hono mount
 - Tools use descriptive parameter names with Zod's `.describe()` method for better documentation
 - Error handling is implemented at the tool level (e.g., division by zero check)
 - The root endpoint (`/`) provides a JSON response with server information and available tools list
