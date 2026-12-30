@@ -6,7 +6,7 @@
   "main": "src/index.ts",
   "engines": {
     "bun": ">=1.0.0",
-    "node": ">=18.0.0"
+    "node": ">=20.0.0"
   },
   "scripts": {
     "dev": "bun run ./src/index.ts",
@@ -22,10 +22,10 @@
     "mathematical-operations"
   ],
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.17.3",
-    "hono": "^4.9.2",
-    "mcp-handler": "^1.0.1",
-    "zod": "^3"
+    "@modelcontextprotocol/server": "^2.6.0",
+    "hono": "^4.13.26",
+    "mcp-handler": "^2.6.0",
+    "zod": "^4.6.6"
   },
   "devDependencies": {
     "@types/node": "^20.11.17",

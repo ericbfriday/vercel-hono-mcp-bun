@@ -22,7 +22,7 @@ The Model Context Protocol (MCP) is an open protocol that standardizes how appli
 
 ## Prerequisites
 
-- [Bun JS](https://bun.sh/) (recommended) or Node.js 18+
+- [Bun JS](https://bun.sh/) (recommended) or Node.js 20+
 - [Vercel CLI](https://vercel.com/docs/cli) installed globally
 
 ## Development
